@@ -182,7 +182,7 @@ function AppointmentPage() {
               <SelectTrigger id="appointment-category" aria-invalid={Boolean(errors["clientCategory"])} aria-describedby={errors["clientCategory"] ? "appointment-category-error" : undefined} className="appointment-control appointment-select">
                 <SelectValue placeholder="Pilih kategori klien" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="bg-background/60 backdrop-blur-xl border-white/10 shadow-xl">
                 {clientCategories.map((category) => <SelectItem key={category} value={category}>{category}</SelectItem>)}
               </SelectContent>
             </Select>
@@ -199,7 +199,7 @@ function AppointmentPage() {
               <SelectTrigger id="appointment-source" aria-invalid={Boolean(errors["source"])} aria-describedby={errors["source"] ? "appointment-source-error" : undefined} className="appointment-control appointment-select">
                 <SelectValue placeholder="Pilih sumber informasi" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="bg-background/60 backdrop-blur-xl border-white/10 shadow-xl">
                 <SelectItem value="TikTok">TikTok</SelectItem>
                 <SelectItem value="Instagram">Instagram</SelectItem>
                 <SelectItem value="Google">Google</SelectItem>
