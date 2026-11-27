@@ -7,6 +7,7 @@ import upvcDoor from "@/assets/produk-pintu-upvc.webp";
 export const heroImage = homepagePhoto;
 
 export const whatsappNumber = "6281227281454";
+export const appointmentWhatsappNumber = "6285893029436";
 export const completeSetNote = "Setiap pembelian sudah termasuk satu set lengkap kusen dan handle, siap dipasang.";
 
 export const products = [

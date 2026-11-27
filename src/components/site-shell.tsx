@@ -9,6 +9,7 @@ const navigation = [
   { to: "/tentang", label: "Tentang" },
   { to: "/produk", label: "Produk" },
   { to: "/layanan", label: "Layanan" },
+  { to: "/janji-temu", label: "Janji Temu" },
   { to: "/artikel", label: "Artikel" },
   { to: "/kontak", label: "Kontak" },
 ] as const;
@@ -53,7 +54,7 @@ export function Footer() {
       </div>
       <div className="footer-bottom">
         <img src={logoUrl} alt="Willmore" width={489} height={133} />
-        <div><Link to="/produk">Produk</Link><Link to="/layanan">Layanan</Link><Link to="/tentang">Tentang</Link><Link to="/artikel">Artikel</Link></div>
+        <div><Link to="/produk">Produk</Link><Link to="/layanan">Layanan</Link><Link to="/janji-temu">Janji Temu</Link><Link to="/tentang">Tentang</Link><Link to="/artikel">Artikel</Link></div>
         <SocialLinks variant="dark" />
         <p>© 2026 Willmore<br />High Quality Door Specialist</p>
       </div>

@@ -234,6 +234,30 @@ details p { margin: 0 4rem 1.8rem; max-width: 45rem; line-height: 1.7; color: va
 .contact-layout aside { border-top: 1px solid var(--border); padding-top: 1.5rem; }
 .contact-layout aside > span { font-size: .7rem; color: var(--muted-foreground); }
 .contact-layout aside h2 { font-size: 2.5rem; font-weight: 500; line-height: 1.15; margin: 3rem 0; }
+.appointment-layout { padding: 6rem 4vw 10rem; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(16rem, .8fr); gap: 9vw; }
+.appointment-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; align-content: start; }
+.appointment-field { display: grid; min-width: 0; gap: .7rem; align-content: start; }
+.appointment-field-wide { grid-column: 1 / -1; }
+.appointment-field label { color: var(--muted-foreground); font-size: .68rem; font-weight: 700; text-transform: uppercase; }
+.appointment-control { width: 100%; min-height: 3.25rem; border-radius: 0; border: 0; border-bottom: 1px solid var(--border); background: transparent; padding: .75rem 0; color: var(--foreground); box-shadow: none; }
+.appointment-control::placeholder { color: var(--muted-foreground); }
+.appointment-control:focus-visible { border-color: var(--foreground); outline: none; box-shadow: none; }
+.appointment-control[aria-invalid="true"] { border-color: var(--primary); }
+.appointment-select { height: 3.25rem; padding: .75rem 0; }
+.appointment-date-button { justify-content: space-between; height: 3.25rem; padding: .75rem 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--foreground); box-shadow: none; }
+.appointment-date-button:hover { background: transparent; color: var(--foreground); }
+.appointment-date-button[aria-invalid="true"] { border-color: var(--primary); }
+.appointment-field textarea.appointment-control { min-height: 8rem; resize: vertical; }
+.appointment-error { margin: 0; color: var(--foreground); font-size: .75rem; line-height: 1.5; }
+.appointment-form-note { grid-column: 1 / -1; margin: -.75rem 0 0; color: var(--muted-foreground); font-size: .76rem; line-height: 1.6; }
+.appointment-submit { grid-column: 1 / -1; width: fit-content; border-radius: 0; padding: 1rem 1.5rem; }
+.appointment-aside { align-self: start; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+.appointment-aside > span { color: var(--muted-foreground); font-size: .7rem; }
+.appointment-aside h2 { margin: 3rem 0 1.5rem; font-size: 2.3rem; font-weight: 500; line-height: 1.05; }
+.appointment-aside p { max-width: 27rem; color: var(--muted-foreground); font-size: .9rem; line-height: 1.75; }
+.appointment-aside ol { margin: 2rem 0 0; padding: 0; list-style: none; }
+.appointment-aside li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--border); font-size: .8rem; line-height: 1.6; }
+.appointment-aside li span { color: var(--muted-foreground); font-size: .68rem; }
 .state-page { min-height: 100vh; padding: 10vh 5vw; display: grid; place-content: center; text-align: center; gap: 2rem; }
 .state-page h1 { font-size: clamp(2.5rem, 6vw, 6rem); margin: 0; }
 .state-page .text-link, .state-page .primary-button { margin: auto; }
@@ -264,7 +288,7 @@ h1, h2, h3 { text-transform: uppercase; }
   details p { margin-left: 3.5rem; }
   .footer-main { align-items: start; flex-direction: column; padding-bottom: 4rem; }
   .footer-bottom { grid-template-columns: 1fr; }
-  .footer-bottom div { justify-content: start; }
+  .footer-bottom div { justify-content: start; flex-wrap: wrap; }
   .footer-bottom p { text-align: left; }
   .page-intro { min-height: 34rem; padding: 7rem 1.25rem 3rem; }
   .page-intro-grid { grid-template-columns: 1fr; gap: 2rem; }
@@ -286,6 +310,10 @@ h1, h2, h3 { text-transform: uppercase; }
   .service-detail-list article { grid-template-columns: 3rem 1fr; padding: 2.5rem 0; }
   .process-note { padding: 5rem 1.25rem; }
   .contact-layout { padding: 4rem 1.25rem 6rem; grid-template-columns: 1fr; gap: 5rem; }
+  .appointment-layout { padding: 4rem 1.25rem 6rem; grid-template-columns: 1fr; gap: 5rem; }
+  .appointment-form { grid-template-columns: 1fr; gap: 1.5rem; }
+  .appointment-field-wide, .appointment-form-note, .appointment-submit { grid-column: auto; }
+  .appointment-aside h2 { margin-top: 2rem; font-size: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }

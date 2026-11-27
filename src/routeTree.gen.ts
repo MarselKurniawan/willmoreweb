@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JanjiTemuRouteImport } from './routes/janji-temu'
 import { Route as KontakRouteImport } from './routes/kontak'
 import { Route as LayananRouteImport } from './routes/layanan'
 import { Route as ProdukRouteImport } from './routes/produk'
@@ -21,6 +22,11 @@ import { Route as PintuSlugRouteImport } from './routes/pintu.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JanjiTemuRoute = JanjiTemuRouteImport.update({
+  id: '/janji-temu',
+  path: '/janji-temu',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KontakRoute = KontakRouteImport.update({
@@ -61,6 +67,7 @@ const PintuSlugRoute = PintuSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/janji-temu': typeof JanjiTemuRoute
   '/kontak': typeof KontakRoute
   '/layanan': typeof LayananRoute
   '/produk': typeof ProdukRoute
@@ -71,6 +78,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/janji-temu': typeof JanjiTemuRoute
   '/kontak': typeof KontakRoute
   '/layanan': typeof LayananRoute
   '/produk': typeof ProdukRoute
@@ -82,6 +90,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/janji-temu': typeof JanjiTemuRoute
   '/kontak': typeof KontakRoute
   '/layanan': typeof LayananRoute
   '/produk': typeof ProdukRoute
@@ -94,6 +103,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/janji-temu'
     | '/kontak'
     | '/layanan'
     | '/produk'
@@ -104,6 +114,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/janji-temu'
     | '/kontak'
     | '/layanan'
     | '/produk'
@@ -114,6 +125,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/janji-temu'
     | '/kontak'
     | '/layanan'
     | '/produk'
@@ -125,6 +137,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  JanjiTemuRoute: typeof JanjiTemuRoute
   KontakRoute: typeof KontakRoute
   LayananRoute: typeof LayananRoute
   ProdukRoute: typeof ProdukRoute
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/janji-temu': {
+      id: '/janji-temu'
+      path: '/janji-temu'
+      fullPath: '/janji-temu'
+      preLoaderRoute: typeof JanjiTemuRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kontak': {
@@ -197,6 +217,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  JanjiTemuRoute: JanjiTemuRoute,
   KontakRoute: KontakRoute,
   LayananRoute: LayananRoute,
   ProdukRoute: ProdukRoute,
