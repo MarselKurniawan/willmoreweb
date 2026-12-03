@@ -62,7 +62,7 @@ export function Footer() {
   );
 }
 
-export function PageShell({ children, overlayHeader = false }: { children: React.ReactNode; overlayHeader?: boolean }) {
+export function PageShell({ children, overlayHeader = true }: { children: React.ReactNode; overlayHeader?: boolean }) {
   return <><Header overlay={overlayHeader} /><main>{children}</main><Footer /></>;
 }
 

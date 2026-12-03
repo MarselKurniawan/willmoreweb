@@ -133,6 +133,7 @@ function AppointmentPage() {
         eyebrow="Form Request Appointment"
         title="Atur waktu untuk bertemu."
         text="Ceritakan siapa Anda, waktu yang diinginkan, dan hal yang ingin dibahas bersama Willmore."
+        action={false}
       />
       <section className="appointment-layout">
         <form className="appointment-form" onSubmit={submitAppointment} noValidate>

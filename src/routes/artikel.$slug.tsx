@@ -4,6 +4,7 @@ import { SocialLinks } from "@/components/social-links";
 import { articles, getArticle } from "@/lib/articles";
 import { categories, marketplaces, socials } from "@/lib/site-content";
 import { ArticlePublished } from "@/components/article-published";
+import { EditorialTicker } from "@/components/page-sections";
 
 export const Route = createFileRoute("/artikel/$slug")({ staticData: { sitemap: true },
   loader: ({ params }) => {
@@ -79,10 +80,12 @@ function ArticlePage() {
       <header className="article-hero">
         <figure className="article-hero-media"><img src={a.image} alt="" aria-hidden="true" width={1536} height={1024} /></figure>
         <nav aria-label="Breadcrumb"><Link to="/">Beranda</Link>/<Link to="/artikel">Artikel</Link>/<span>{a.category}</span></nav>
-        <h1>{a.title}</h1>
-        <p>{a.description}</p>
-        <div className="article-meta"><ArticlePublished publishedAt={a.publishedAt} /></div>
+        <div className="article-hero-grid">
+          <h1>{a.title}</h1>
+          <div className="article-hero-aside"><p>{a.description}</p><div className="article-meta"><ArticlePublished publishedAt={a.publishedAt} /></div></div>
+        </div>
       </header>
+      <EditorialTicker />
       <figure className="article-cover">
         <img src={a.image} alt={a.imageAlt} width={1536} height={1024} />
         <figcaption>{a.imageAlt}</figcaption>

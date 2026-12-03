@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell, ArrowLink } from "@/components/site-shell";
-import { MarketplaceBanner } from "@/components/page-sections";
+import { EditorialTicker, MarketplaceBanner } from "@/components/page-sections";
 import { categories, completeSetNote, getCategory } from "@/lib/site-content";
 import { getArticle } from "@/lib/articles";
 
@@ -36,7 +36,7 @@ function CategoryPage() {
   if (!c) throw notFound();
   const others = categories.filter((o) => o.slug !== slug);
   return <PageShell>
-    <section className="section-pad category-page">
+    <section className="category-page">
       <nav aria-label="Breadcrumb" className="category-crumb"><Link to="/">Beranda</Link> / <Link to="/produk">Produk</Link> / <span>{c.name}</span></nav>
       <div className="category-hero">
         <div><p className="eyebrow">Kategori Willmore</p><h1>{c.name} Willmore</h1><p className="category-lead">{c.intro}</p>
@@ -45,6 +45,7 @@ function CategoryPage() {
           <ArrowLink to="/kontak">Konsultasi via WhatsApp</ArrowLink></div>
         <img src={c.image} alt={`${c.name} Willmore`} width={1200} height={1504} />
       </div>
+      <EditorialTicker />
       <h2>Spesifikasi</h2>
       <table className="category-specs"><tbody>{c.specs.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody></table>
       <h2>Cocok untuk</h2>

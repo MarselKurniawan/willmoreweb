@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { HomeDoorBanner } from "@/components/home-door-banner";
 import { PageShell, ArrowLink } from "@/components/site-shell";
-import { FaqSection, MarketplaceBanner, SectionHeading } from "@/components/page-sections";
+import { EditorialTicker, FaqSection, MarketplaceBanner, SectionHeading } from "@/components/page-sections";
 import { products, services } from "@/lib/site-content";
 
 export const Route = createFileRoute("/")({ staticData: { sitemap: true },
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/")({ staticData: { sitemap: true },
 function HomePage() {
   return <PageShell overlayHeader>
     <HomeDoorBanner />
+    <EditorialTicker />
 
     <section className="statement section-pad">
       <p className="eyebrow">Tentang Willmore</p>

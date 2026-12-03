@@ -1,9 +1,40 @@
-import { ArrowDownRight, ArrowUpRight, ShoppingBag } from "lucide-react";
+import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { faqs, marketplaces } from "@/lib/site-content";
 import { heroImage } from "@/lib/site-content";
 
-export function PageIntro({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
-  return <section className="page-intro"><img className="page-intro-image" src={heroImage} alt="" aria-hidden="true" /><p className="eyebrow">{eyebrow}</p><div className="page-intro-grid"><h1>{title}</h1><p>{text}</p></div><ArrowDownRight className="intro-arrow" /></section>;
+const tickerItems = ["Pintu berkualitas sejak 2002", "Konsultasi", "Instalasi", "After sales"];
+
+export function EditorialTicker() {
+  return (
+    <div className="editorial-ticker" aria-hidden="true">
+      <span className="sr-only">Pintu berkualitas sejak 2002. Konsultasi, instalasi, dan after sales.</span>
+      <div className="editorial-ticker-track">
+        {[0, 1].map((copy) => (
+          <div className="editorial-ticker-group" key={copy}>
+            {tickerItems.map((item) => <span key={item}>{item}<b>■</b></span>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function PageIntro({ eyebrow, title, text, action = true }: { eyebrow: string; title: string; text: string; action?: boolean }) {
+  return (
+    <section className="page-intro">
+      <img className="page-intro-image" src={heroImage} alt="" aria-hidden="true" />
+      <p className="eyebrow">{eyebrow}</p>
+      <div className="page-intro-grid">
+        <div className="page-intro-heading">
+          <h1>{title}</h1>
+          {action && <Link to="/janji-temu" className="editorial-cta">Atur janji temu <ArrowUpRight size={18} aria-hidden="true" /></Link>}
+        </div>
+        <p>{text}</p>
+      </div>
+      <EditorialTicker />
+    </section>
+  );
 }
 
 export function SectionHeading({ number, label, title }: { number: string; label: string; title: string }) {
