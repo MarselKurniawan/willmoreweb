@@ -8,6 +8,10 @@ export const heroImage = homepagePhoto;
 
 export const whatsappNumber = "6281227281454";
 export const appointmentWhatsappNumber = "6285893029436";
+export const appointmentHours = {
+  weekdays: { opensAt: "09:00", closesAt: "16:00" },
+  saturday: { opensAt: "09:00", closesAt: "13:00" },
+} as const;
 export const completeSetNote = "Setiap pembelian sudah termasuk satu set lengkap kusen dan handle, siap dipasang.";
 
 export const products = [

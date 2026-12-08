@@ -18,3 +18,4 @@
 - Keep the interactive homepage room banner in a dedicated component with stable photo-coordinate IDs, separate door-frame/leaf assets, measured doorway-centered entry animation, and motion-reduction support so reordering never misaligns transitions.
 - Keep Clearance Lite-inspired full-bleed page heroes and the reusable editorial ticker in shared components/styles; preserve the homepage room banner's composition and interactions.
 - Keep appointment requests on a dedicated `/janji-temu` page; validate the form in the browser and open an encoded WhatsApp draft so visitors confirm delivery themselves.
+- Keep appointment-hour facts in shared site content and enforce date-aware time choices through one tested schedule helper so the form and submission rules stay aligned.
