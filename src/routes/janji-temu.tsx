@@ -12,8 +12,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { PageIntro } from "@/components/page-sections";
 import { PageShell } from "@/components/site-shell";
-import { getAppointmentTimeOptions, isAvailableAppointmentTime } from "@/lib/appointment-schedule";
-import { appointmentHours, appointmentWhatsappNumber } from "@/lib/site-content";
+import { isRequestableAppointmentTime } from "@/lib/appointment-schedule";
+import { appointmentWhatsappNumber } from "@/lib/site-content";
 
 const clientCategories = [
   "Pemilik Rumah",
@@ -43,8 +43,8 @@ const appointmentSchema = z.object({
 }).superRefine((draft, context) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(draft.time)) return;
   const date = new Date(`${draft.date}T12:00:00`);
-  if (!Number.isNaN(date.getTime()) && !isAvailableAppointmentTime(date, draft.time, appointmentHours)) {
-    context.addIssue({ code: "custom", path: ["time"], message: "Pilih jam sesuai jadwal Willmore pada tanggal tersebut." });
+  if (!isRequestableAppointmentTime(date, draft.time)) {
+    context.addIssue({ code: "custom", path: ["time"], message: "Pilih tanggal Senin–Sabtu dan masukkan jam yang valid." });
   }
 });
 
@@ -135,7 +135,6 @@ function AppointmentPage() {
   };
 
   const selectedDate = draft.date ? new Date(`${draft.date}T12:00:00`) : undefined;
-  const appointmentTimes = selectedDate ? getAppointmentTimeOptions(selectedDate, appointmentHours) : [];
   const displayDate = selectedDate
     ? new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "long", year: "numeric" }).format(selectedDate)
     : "Pilih tanggal";
@@ -188,15 +187,8 @@ function AppointmentPage() {
           </div>
           <div className="appointment-field">
             <Label htmlFor="appointment-time">Jam</Label>
-            <Select value={draft.time} onValueChange={(value) => updateField("time", value)} disabled={!selectedDate || appointmentTimes.length === 0}>
-              <SelectTrigger id="appointment-time" aria-invalid={Boolean(errors["time"])} aria-describedby={errors["time"] ? "appointment-time-error" : undefined} className="appointment-control appointment-select">
-                <SelectValue placeholder={selectedDate ? "Pilih jam tersedia" : "Pilih tanggal terlebih dahulu"} />
-              </SelectTrigger>
-              <SelectContent className="bg-background/60 backdrop-blur-xl border-white/10 shadow-xl">
-                {appointmentTimes.map((time) => <SelectItem key={time} value={time}>{time.replace(":", ".")}</SelectItem>)}
-              </SelectContent>
-            </Select>
-            <p className="appointment-form-note">Senin–Jumat 09.00–16.00 · Sabtu 09.00–13.00 · Minggu tidak tersedia. Pilihan setiap 30 menit.</p>
+            <Input id="appointment-time" name="time" type="time" step="60" disabled={!selectedDate} value={draft.time} onChange={(event) => updateField("time", event.target.value)} aria-invalid={Boolean(errors["time"])} aria-describedby={errors["time"] ? "appointment-time-error" : undefined} className="appointment-control" />
+            <p className="appointment-form-note">Kamu bisa mengajukan jam pilihan sendiri, tanpa batasan interval 30 menit. Jam operasional: Senin–Jumat 09.00–16.00 · Sabtu 09.00–13.00.</p>
             {errors["time"] && <p className="appointment-error" id="appointment-time-error" role="alert">{errors["time"]}</p>}
           </div>
           <div className="appointment-field appointment-field-wide">
