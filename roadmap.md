@@ -34,3 +34,8 @@
 - [ ] Create sitemap.xml and robots.txt (allow GPTBot/OAI-SearchBot)
 - [ ] Add Organization JSON-LD
 - [ ] Publish and validate fix in Google Search Console
+
+## Katalog dan Pemesanan WhatsApp
+- [ ] Tambahkan galeri foto dan pilihan finishing pada tiap produk
+- [ ] Tambahkan keranjang, jumlah produk, dan formulir pemesanan wajib
+- [ ] Uji pilihan foto/finishing, validasi formulir, dan draf WhatsApp sales

@@ -19,3 +19,4 @@
 - Keep Clearance Lite-inspired full-bleed page heroes and the reusable editorial ticker in shared components/styles; preserve the homepage room banner's composition and interactions.
 - Keep appointment requests on a dedicated `/janji-temu` page; validate the form in the browser and open an encoded WhatsApp draft so visitors confirm delivery themselves.
 - Keep appointment-hour facts in shared site content and enforce date-aware time choices through one tested schedule helper so the form and submission rules stay aligned.
+- Keep the shoppable catalog in the existing products route, with typed gallery/finish data in shared site content and a client-side cart that submits validated order details as a WhatsApp draft; the storefront has no payment backend.
