@@ -37,5 +37,6 @@
 
 ## Katalog dan Pemesanan WhatsApp
 - [ ] Tambahkan galeri foto dan pilihan finishing pada tiap produk
+- [ ] Tampilkan finishing sebagai contoh preferensi; ketersediaan akhir dikonfirmasi sales
 - [ ] Tambahkan keranjang, jumlah produk, dan formulir pemesanan wajib
 - [ ] Uji pilihan foto/finishing, validasi formulir, dan draf WhatsApp sales
