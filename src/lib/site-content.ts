@@ -3,6 +3,10 @@ import woodDoor from "@/assets/produk-pintu-kayu.webp";
 import aluminiumDoor from "@/assets/produk-pintu-aluminium.webp";
 import homepagePhoto from "@/assets/willmore-home-entrance.jpg";
 import upvcDoor from "@/assets/produk-pintu-upvc.webp";
+import steelDoorDetail from "@/assets/EMILY_DOUBLE_DOOR.webp";
+import woodDoorDetail from "@/assets/VENETTA.webp";
+import aluminiumDoorDetail from "@/assets/UP_207.webp";
+import upvcDoorDetail from "@/assets/VASSA.webp";
 
 export const heroImage = homepagePhoto;
 
@@ -20,6 +24,15 @@ export const products = [
     name: "Pintu Baja",
     slug: "baja",
     image: steelDoor,
+    gallery: [
+      { src: steelDoor, label: "Pintu baja di area depan rumah", alt: "Pintu baja hitam di depan rumah modern" },
+      { src: steelDoorDetail, label: "Detail model pintu baja", alt: "Contoh model pintu baja double door berwarna hitam" },
+    ],
+    finishes: [
+      { name: "Hitam", swatch: "#242321" },
+      { name: "Serat kayu gelap", swatch: "#513b30" },
+      { name: "Cokelat walnut", swatch: "#70503b" },
+    ],
     summary: "Pintu baja premium dengan motif serat kayu yang sangat natural, dirancang untuk keamanan, ketahanan, dan tampilan rumah modern.",
     points: ["Tahan air dan cuaca", "11 titik penguncian untuk keamanan berlapis", "Architrave menutup celah agar hasil lebih rapi", "Peredam pada sela pintu", "Satu set lengkap kusen dan handle"],
   },
@@ -28,6 +41,15 @@ export const products = [
     name: "Pintu PVC & UPVC",
     slug: "pvc-upvc",
     image: upvcDoor,
+    gallery: [
+      { src: upvcDoor, label: "Pintu UPVC pada kamar mandi", alt: "Pintu UPVC warna cokelat pada kamar mandi" },
+      { src: upvcDoorDetail, label: "Contoh model pintu PVC dan UPVC", alt: "Contoh daun pintu dengan finishing abu gelap" },
+    ],
+    finishes: [
+      { name: "Putih", swatch: "#eee9df" },
+      { name: "Cokelat serat kayu", swatch: "#76543d" },
+      { name: "Abu-abu", swatch: "#686967" },
+    ],
     summary: "Pilihan PVC kelas atas dan UPVC bergaransi untuk area interior hingga semi-outdoor dengan kualitas yang sepadan dengan harganya.",
     points: ["UPVC bergaransi bahan 10 tahun", "UPVC tidak getas, lentur, dan tahan keropos", "UPVC dilengkapi handle serta dapat dikunci", "PVC grade atas dengan harga yang tetap sepadan", "Satu set lengkap kusen dan handle"],
   },
@@ -36,6 +58,15 @@ export const products = [
     name: "Pintu Aluminium",
     slug: "aluminium",
     image: aluminiumDoor,
+    gallery: [
+      { src: aluminiumDoor, label: "Pintu aluminium di ruang keluarga", alt: "Pintu aluminium abu gelap di ruang keluarga modern" },
+      { src: aluminiumDoorDetail, label: "Contoh model pintu aluminium", alt: "Contoh pintu aluminium hitam dengan panel kaca" },
+    ],
+    finishes: [
+      { name: "Hitam", swatch: "#252525" },
+      { name: "Abu-abu gelap", swatch: "#55585a" },
+      { name: "Cermin", swatch: "#bcc6c8" },
+    ],
     summary: "Pintu yang tidak berkarat untuk teras, area outdoor, dan kamar mandi, dengan jaminan warna hingga 10 tahun.",
     points: ["Tidak akan berkarat", "Garansi 10 tahun tidak berubah warna", "Cocok untuk teras outdoor dan kamar mandi", "Sudah teruji", "Satu set lengkap kusen dan handle"],
     badge: "Sudah Teruji",
@@ -45,6 +76,15 @@ export const products = [
     name: "Pintu Kayu",
     slug: "kayu",
     image: woodDoor,
+    gallery: [
+      { src: woodDoor, label: "Pintu kayu pada interior rumah", alt: "Pintu kayu cokelat pada kamar bernuansa hangat" },
+      { src: woodDoorDetail, label: "Contoh model pintu kayu", alt: "Contoh daun pintu kayu dengan motif chevron" },
+    ],
+    finishes: [
+      { name: "Walnut", swatch: "#684633" },
+      { name: "Cokelat natural", swatch: "#8a6547" },
+      { name: "Oak muda", swatch: "#b7956a" },
+    ],
     summary: "Pintu kayu premium berlapis HMR dengan ketebalan 4,2 cm untuk karakter yang lebih kuat, kokoh, dan tahan rayap.",
     points: ["Lapisan HMR, bukan HPL", "Ketebalan premium 4,2 cm", "Architrave untuk hasil akhir yang rapi", "Lebih tahan terhadap rayap", "Satu set lengkap kusen dan handle"],
   },
