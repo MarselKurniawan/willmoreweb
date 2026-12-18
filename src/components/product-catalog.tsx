@@ -16,7 +16,7 @@ type CatalogProduct = (typeof products)[number];
 
 function ProductCard({ product, onAdd }: { product: CatalogProduct; onAdd: (selection: CartSelection) => void }) {
   const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedFinish, setSelectedFinish] = useState(product.finishes[0]?.name ?? "");
+  const [selectedFinish, setSelectedFinish] = useState<string>(product.finishes[0]?.name ?? "");
   const photo = product.gallery[selectedImage] ?? product.gallery[0];
 
   if (!photo) return null;
